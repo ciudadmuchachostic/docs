@@ -1,0 +1,98 @@
+/* Botón flotante para alternar tema */
+#theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  background-color: #ffffff;
+  color: #2c3e50;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+#theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+body.dark-mode #theme-toggle {
+  background-color: #2b2b2b;
+  color: #f0f0f0;
+  border-color: #444444;
+}
+
+/* Menú lateral: sin recorte de textos y con scroll horizontal si se requiere */
+.sidebar {
+  overflow-x: auto !important;
+}
+
+.sidebar-nav {
+  padding-bottom: 24px;
+}
+
+.sidebar-nav li,
+.sidebar-nav li a,
+.sidebar-nav li p,
+.sidebar-nav li strong {
+  white-space: nowrap;
+  text-overflow: clip !important;
+  overflow: visible !important;
+}
+
+/* Categorías principales colapsables */
+.sidebar-nav > ul > li.cat-collapsible > p,
+.sidebar-nav > ul > li.cat-collapsible > strong {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-nav > ul > li.cat-collapsible > p::before,
+.sidebar-nav > ul > li.cat-collapsible > strong::before {
+  content: '▾';
+  font-size: 11px;
+  opacity: 0.75;
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.sidebar-nav > ul > li.cat-collapsible.cat-collapsed > p::before,
+.sidebar-nav > ul > li.cat-collapsible.cat-collapsed > strong::before {
+  transform: rotate(-90deg);
+}
+
+.sidebar-nav > ul > li.cat-collapsible.cat-collapsed > ul,
+.sidebar-nav > ul > li.cat-collapsible.cat-collapsed > ul.app-sub-sidebar {
+  display: none !important;
+}
+
+/* Ajustes de color en modo oscuro */
+body.dark-mode .sidebar-nav li > p,
+body.dark-mode .sidebar-nav li > strong {
+  color: #e2e8f0;
+}
+
+/* Tirador en el borde derecho del menú para arrastrar y cambiar su ancho */
+#sidebar-resizer {
+  position: fixed;
+  top: 0;
+  left: 300px;
+  width: 6px;
+  height: 100vh;
+  cursor: col-resize;
+  z-index: 100;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+#sidebar-resizer:hover,
+#sidebar-resizer.resizing {
+  background-color: rgba(66, 185, 131, 0.45);
+}
